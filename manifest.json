@@ -1,0 +1,12 @@
+{
+  "background_color": "#6c3bdb",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "GROVO",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "GROVO",
+  "start_url": "/",
+  "theme_color": "#6c3bdb",
+  "description": "Your Digital E-Book Store"
+}
