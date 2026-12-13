@@ -1,12 +1,22 @@
+
 {
-  "background_color": "#6c3bdb",
+  "id": "/Grovo/",
+  "name": "GROVO",
+  "short_name": "GROVO",
+  "description": "Your Digital E-Book Store",
   "dir": "ltr",
   "display": "standalone",
-  "name": "GROVO",
   "orientation": "any",
-  "scope": "/",
-  "short_name": "GROVO",
-  "start_url": "/",
+  "scope": "/Grovo/",
+  "start_url": "/Grovo/",
+  "background_color": "#6c3bdb",
   "theme_color": "#6c3bdb",
-  "description": "Your Digital E-Book Store"
+  "icons": [
+    {
+      "src": "./logo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
