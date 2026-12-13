@@ -4,115 +4,219 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7045d8">
 <title>GROVO - E-book Store</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f7f6fc;color:#24213a}
-header{background:#fff;padding:17px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px #00000008}
-.logo{font-size:27px;font-weight:900;color:#7045d8;letter-spacing:1px}
-.tag{font-size:11px;color:#777}
-.hero{margin:18px;padding:24px 20px;border-radius:22px;background:linear-gradient(135deg,#7045d8,#a47cf5);color:white}
-.hero h1{font-size:25px;margin:0 0 9px}
-.hero p{font-size:14px;line-height:1.5;margin:0}
-.search{margin:18px;display:flex;background:white;border-radius:14px;padding:13px;box-shadow:0 3px 14px #00000008}
+body{margin:0;background:#f7f5fc;color:#25213b;font-family:Arial,sans-serif}
+header{background:white;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 3px 15px #00000008}
+.logo{font-size:29px;font-weight:900;color:#7545df;letter-spacing:2px}
+.tagline{font-size:10px;color:#888;letter-spacing:2px}
+select{border:1px solid #e8e2f5;padding:10px;border-radius:12px;background:white;max-width:115px}
+.hero{margin:17px;padding:25px 20px;border-radius:23px;background:linear-gradient(135deg,#4e2aab,#a477f5);color:white}
+.hero small{opacity:.85;letter-spacing:2px}
+.hero h1{font-size:26px;line-height:1.3;margin:12px 0}
+.hero p{font-size:14px;line-height:1.6}
+.search{margin:18px;background:white;padding:15px;border-radius:15px;display:flex;gap:10px;box-shadow:0 4px 15px #30205b0c}
 .search input{border:0;outline:0;width:100%;font-size:15px}
-.filters{display:flex;gap:9px;overflow-x:auto;padding:0 18px 12px}
-.filters button{border:0;background:#fff;color:#555;padding:10px 17px;border-radius:20px;white-space:nowrap}
-.filters button.active{background:#7045d8;color:white}
-.section{padding:8px 18px}
-.section h2{font-size:19px;margin:12px 0}
+.filters{display:flex;gap:9px;padding:0 17px 12px;overflow-x:auto}
+.filters button{border:0;padding:11px 17px;border-radius:25px;background:white;white-space:nowrap;color:#555}
+.filters button.active{background:#7043d7;color:white}
+.section{padding:8px 17px 18px}
+.heading{display:flex;justify-content:space-between;align-items:center}
+.heading h2{font-size:19px}
+.heading span{font-size:12px;color:#7545df}
 .books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.card{background:white;border-radius:17px;padding:11px;box-shadow:0 3px 15px #00000008}
-.cover{height:155px;border-radius:12px;background:linear-gradient(145deg,#e9ddff,#c6b0fa);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:#5532a5;font-weight:bold;font-size:18px}
-.card h3{font-size:14px;margin:12px 0 6px}
-.author{font-size:11px;color:#888}
-.price{font-weight:bold;color:#7045d8;margin:10px 0;font-size:14px}
-.card button{width:100%;padding:10px;border:0;border-radius:10px;background:#7045d8;color:white;font-weight:bold}
-.free{background:#e5f8ec;color:#168344;padding:4px 7px;border-radius:6px;font-size:10px}
-.paid{background:#fff0dc;color:#a45d00;padding:4px 7px;border-radius:6px;font-size:10px}
-.empty{text-align:center;color:#888;padding:30px;display:none}
-footer{text-align:center;padding:28px;color:#888;font-size:12px}
+.card{background:white;border-radius:17px;padding:10px;box-shadow:0 4px 17px #30205b0b;position:relative}
+.cover{height:155px;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:13px;color:white;font-size:18px;font-weight:bold;line-height:1.4}
+.c1{background:linear-gradient(145deg,#29205d,#9c6be9)}
+.c2{background:linear-gradient(145deg,#126c72,#55c3ae)}
+.c3{background:linear-gradient(145deg,#a13c60,#ed9b9b)}
+.c4{background:linear-gradient(145deg,#243f75,#6c9bd6)}
+.card h3{font-size:14px;margin:12px 0 8px;line-height:1.4}
+.tagprice{font-size:11px;padding:5px 8px;border-radius:7px;background:#e6f8ec;color:#13834b}
+.tagpaid{font-size:11px;padding:5px 8px;border-radius:7px;background:#fff0df;color:#a65e00}
+.price{font-size:15px;font-weight:bold;color:#7043d7;margin:12px 0}
+.card .view{width:100%;border:0;padding:11px;border-radius:10px;background:#7043d7;color:white;font-weight:bold}
+.heart{position:absolute;right:16px;top:16px;border:0;background:white;border-radius:50%;width:32px;height:32px;font-size:18px}
+.empty{text-align:center;padding:25px;color:#888;display:none}
+.about{margin:18px;padding:20px;background:white;border-radius:18px;text-align:center}
+.about h2{color:#7045d8}
+.insta{display:inline-block;margin-top:10px;background:linear-gradient(110deg,#833ab4,#fd1d1d,#fcb045);color:white;text-decoration:none;padding:12px 20px;border-radius:25px;font-weight:bold}
+footer{text-align:center;padding:20px;color:#999;font-size:12px}
+nav{position:sticky;bottom:0;background:white;display:flex;justify-content:space-around;padding:12px 4px;box-shadow:0 -3px 15px #0000000b}
+nav button{border:0;background:none;color:#777;font-size:12px}
+nav button span{display:block;font-size:19px;margin-bottom:4px}
+nav button.selected{color:#7043d7;font-weight:bold}
 </style>
 </head>
+
 <body>
 
 <header>
  <div>
   <div class="logo">GROVO</div>
-  <div class="tag">Read • Learn • Grow</div>
+  <div class="tagline">READ • LEARN • GROW</div>
  </div>
- <div>📚</div>
+
+ <select id="language" onchange="changeLanguage()">
+  <option value="hi">हिंदी</option>
+  <option value="en">English</option>
+  <option value="bn">বাংলা</option>
+  <option value="mr">मराठी</option>
+  <option value="gu">ગુજરાતી</option>
+  <option value="ta">தமிழ்</option>
+  <option value="te">తెలుగు</option>
+  <option value="pa">ਪੰਜਾਬੀ</option>
+  <option value="ur">اردو</option>
+  <option value="es">Español</option>
+ </select>
 </header>
 
 <section class="hero">
- <h1>अपनी अगली पसंदीदा किताब खोजें!</h1>
- <p>बेहतरीन E-books पढ़ें। कुछ बिल्कुल Free, कुछ कम कीमत पर।</p>
+ <small>WELCOME TO GROVO</small>
+ <h1 id="heroTitle">आपकी अगली पसंदीदा किताब यहीं मिलेगी!</h1>
+ <p id="heroText">कहानियाँ और नई जानकारियाँ, अब आपकी उँगलियों पर।</p>
 </section>
 
 <div class="search">
  <span>🔍</span>
- <input id="search" type="search" placeholder="किताब का नाम खोजें...">
+ <input id="search" type="search" placeholder="किताब खोजें..." oninput="showBooks()">
 </div>
 
 <div class="filters">
- <button class="active" onclick="filterBooks('all',this)">सभी किताबें</button>
- <button onclick="filterBooks('free',this)">Free</button>
- <button onclick="filterBooks('paid',this)">Paid</button>
+ <button class="active" onclick="setFilter('all',this)" id="allBtn">सभी किताबें</button>
+ <button onclick="setFilter('free',this)" id="freeBtn">Free</button>
+ <button onclick="setFilter('paid',this)" id="paidBtn">Paid</button>
+ <button onclick="setFilter('fav',this)" id="favBtn">❤️ पसंदीदा</button>
 </div>
 
 <section class="section">
- <h2>📚 हमारी E-books</h2>
+ <div class="heading">
+  <h2 id="bookHeading">📚 E-books आपके लिए</h2>
+  <span id="bookCount"></span>
+ </div>
  <div class="books" id="books"></div>
- <div class="empty" id="empty">कोई किताब नहीं मिली। दूसरी किताब खोजें।</div>
+ <div class="empty" id="empty">कोई किताब नहीं मिली।</div>
 </section>
 
-<footer>© 2026 GROVO. All rights reserved.</footer>
+<section class="about">
+ <h2>GROVO के साथ जुड़ें</h2>
+ <p>नई किताबें और अपडेट पाने के लिए Instagram पर हमें Follow करें।</p>
+ <a class="insta" href="https://www.instagram.com/ayush_official.xx/" target="_blank" rel="noopener">
+  📸 @ayush_official.xx
+ </a>
+</section>
+
+<footer>
+ © 2026 GROVO • All Rights Reserved
+</footer>
+
+<nav>
+ <button class="selected" onclick="setFilter('all',document.getElementById('allBtn'))">
+  <span>⌂</span>Home
+ </button>
+ <button onclick="document.getElementById('search').focus()">
+  <span>⌕</span>Search
+ </button>
+ <button onclick="setFilter('fav',document.getElementById('favBtn'))">
+  <span>♡</span>Favourite
+ </button>
+</nav>
 
 <script>
-const books = [
- {title:"0 रुपये लगाओ, पैसे कमाओ",type:"free",price:"Free",cover:"कमाई और नए अवसर"},
- {title:"सफलता की ओर",type:"paid",price:"₹29",cover:"सफलता की राह"},
- {title:"नई सोच, नई शुरुआत",type:"free",price:"Free",cover:"प्रेरणा और विचार"},
- {title:"पैसों की समझ",type:"paid",price:"₹49",cover:"Money Guide"}
+const books=[
+ {id:1,title:"0 रुपये लगाओ, पैसे कमाओ",type:"free",price:"Free",cover:"कमाई के नए रास्ते",style:"c1"},
+ {id:2,title:"सफलता की ओर",type:"paid",price:"₹29",cover:"सफलता की राह",style:"c2"},
+ {id:3,title:"नई सोच, नई शुरुआत",type:"free",price:"Free",cover:"नई सोच",style:"c3"},
+ {id:4,title:"पैसों की समझ",type:"paid",price:"₹49",cover:"Money Guide",style:"c4"}
 ];
 
-let currentFilter="all";
+const words={
+hi:["आपकी अगली पसंदीदा किताब यहीं मिलेगी!","कहानियाँ और नई जानकारियाँ, अब आपकी उँगलियों पर।","किताब खोजें...","सभी किताबें","❤️ पसंदीदा","E-books आपके लिए","कोई किताब नहीं मिली।","किताब देखें"],
+en:["Find your next favourite book!","Stories and knowledge at your fingertips.","Search books...","All Books","❤️ Favourites","E-books for you","No books found.","View Book"],
+bn:["আপনার পছন্দের বই খুঁজুন!","গল্প ও জ্ঞান এখন আপনার হাতের মুঠোয়।","বই খুঁজুন...","সব বই","❤️ প্রিয়","আপনার জন্য ই-বুক","কোনো বই পাওয়া যায়নি।","বই দেখুন"],
+mr:["तुमचे आवडते पुस्तक शोधा!","कथा आणि ज्ञान आता तुमच्या हातात.","पुस्तक शोधा...","सर्व पुस्तके","❤️ आवडते","तुमच्यासाठी ई-बुक्स","पुस्तक सापडले नाही.","पुस्तक पहा"],
+gu:["તમારું મનપસંદ પુસ્તક શોધો!","વાર્તાઓ અને જ્ઞાન હવે તમારી આંગળીના ટેરવે.","પુસ્તક શોધો...","બધા પુસ્તકો","❤️ મનપસંદ","તમારા માટે ઈ-બુક્સ","પુસ્તક મળ્યું નથી.","પુસ્તક જુઓ"],
+ta:["உங்களுக்கு பிடித்த புத்தகத்தைக் கண்டறியுங்கள்!","கதைகளும் அறிவும் இப்போது உங்கள் விரல் நுனியில்.","புத்தகத்தைத் தேடுங்கள்...","அனைத்து புத்தகங்கள்","❤️ விருப்பம்","உங்களுக்கான மின்புத்தகங்கள்","புத்தகம் கிடைக்கவில்லை.","புத்தகத்தைப் பார்க்க"],
+te:["మీకు నచ్చిన పుస్తకాన్ని కనుగొనండి!","కథలు మరియు జ్ఞానం ఇప్పుడు మీ చేతివేళ్ల వద్ద.","పుస్తకాలను వెతకండి...","అన్ని పుస్తకాలు","❤️ ఇష్టమైనవి","మీ కోసం ఈ-బుక్స్","పుస్తకాలు దొరకలేదు.","పుస్తకం చూడండి"],
+pa:["ਆਪਣੀ ਪਸੰਦੀਦਾ ਕਿਤਾਬ ਲੱਭੋ!","ਕਹਾਣੀਆਂ ਅਤੇ ਗਿਆਨ ਹੁਣ ਤੁਹਾਡੀਆਂ ਉਂਗਲਾਂ 'ਤੇ।","ਕਿਤਾਬ ਖੋਜੋ...","ਸਾਰੀਆਂ ਕਿਤਾਬਾਂ","❤️ ਪਸੰਦੀਦਾ","ਤੁਹਾਡੇ ਲਈ ਈ-ਬੁੱਕਸ","ਕੋਈ ਕਿਤਾਬ ਨਹੀਂ ਮਿਲੀ।","ਕਿਤਾਬ ਦੇਖੋ"],
+ur:["اپنی پسندیدہ کتاب تلاش کریں!","کہانیاں اور علم اب آپ کی انگلیوں پر۔","کتاب تلاش کریں...","تمام کتابیں","❤️ پسندیدہ","آپ کے لیے ای بکس","کوئی کتاب نہیں ملی۔","کتاب دیکھیں"],
+es:["¡Encuentra tu próximo libro favorito!","Historias y conocimiento al alcance de tus manos.","Buscar libros...","Todos los libros","❤️ Favoritos","Libros electrónicos para ti","No se encontraron libros.","Ver libro"]
+};
 
-function showBooks(){
- const query=document.getElementById("search").value.toLowerCase();
- const list=books.filter(b=>
-  (currentFilter==="all"||b.type===currentFilter)&&
-  b.title.toLowerCase().includes(query)
- );
- document.getElementById("books").innerHTML=list.map((b,i)=>`
-  <div class="card">
-   <div class="cover">${b.cover}</div>
-   <h3>${b.title}</h3>
-   <span class="${b.type}">${b.type==="free"?"FREE":"PAID"}</span>
-   <div class="price">${b.price}</div>
-   <button onclick="bookAction('${b.title}','${b.type}')">किताब देखें</button>
-  </div>
- `).join("");
- document.getElementById("empty").style.display=list.length?"none":"block";
+let filter="all";
+let favourites=[];
+
+try{
+ favourites=JSON.parse(localStorage.getItem("grovo_favourites")||"[]");
+}catch(e){favourites=[];}
+
+function changeLanguage(){
+ const w=words[document.getElementById("language").value];
+ document.getElementById("heroTitle").textContent=w[0];
+ document.getElementById("heroText").textContent=w[1];
+ document.getElementById("search").placeholder=w[2];
+ document.getElementById("allBtn").textContent=w[3];
+ document.getElementById("favBtn").textContent=w[4];
+ document.getElementById("bookHeading").textContent="📚 "+w[5];
+ document.getElementById("empty").textContent=w[6];
+ showBooks();
 }
 
-function filterBooks(type,btn){
- currentFilter=type;
+function setFilter(type,btn){
+ filter=type;
  document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
  btn.classList.add("active");
  showBooks();
 }
 
-function bookAction(title,type){
- if(type==="free"){
-  alert(title+" — इस किताब की PDF जल्द उपलब्ध होगी।");
+function favourite(id){
+ if(favourites.includes(id)){
+  favourites=favourites.filter(x=>x!==id);
  }else{
-  alert(title+" — खरीदने की सुविधा जल्द उपलब्ध होगी।");
+  favourites.push(id);
  }
+ try{localStorage.setItem("grovo_favourites",JSON.stringify(favourites));}catch(e){}
+ showBooks();
 }
 
-document.getElementById("search").addEventListener("input",showBooks);
+function showBooks(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=books.filter(b=>
+  (filter==="all"||(filter==="fav"?favourites.includes(b.id):b.type===filter)) &&
+  b.title.toLowerCase().includes(q)
+ );
+
+ const w=words[document.getElementById("language").value];
+
+ document.getElementById("books").innerHTML=list.map(b=>`
+  <div class="card">
+   <button class="heart" onclick="favourite(${b.id})">
+    ${favourites.includes(b.id)?"❤️":"♡"}
+   </button>
+   <div class="cover ${b.style}">${b.cover}</div>
+   <h3>${b.title}</h3>
+   <span class="${b.type==="free"?"tagprice":"tagpaid"}">
+    ${b.type==="free"?"FREE":"PAID"}
+   </span>
+   <div class="price">${b.price}</div>
+   <button class="view" onclick="bookAction(${b.id})">${w[7]}</button>
+  </div>
+ `).join("");
+
+ document.getElementById("empty").style.display=list.length?"none":"block";
+ document.getElementById("bookCount").textContent=list.length+" Books";
+}
+
+function bookAction(id){
+ const b=books.find(x=>x.id===id);
+ alert(b.title+" की PDF और खरीदने की सुविधा जल्द जोड़ी जाएगी।");
+}
+
 showBooks();
 </script>
+
 </body>
 </html>
