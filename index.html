@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GROVO - Learn & Grow</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f5f6ff;color:#20213a}
+header{background:#171b35;color:white;padding:25px;border-radius:0 0 25px 25px}
+.logo{font-size:32px;color:#9585ff;font-weight:bold}
+input{width:100%;padding:15px;border:0;border-radius:12px;margin-top:20px}
+main{padding:20px}
+.banner{background:linear-gradient(120deg,#6659ed,#a16af0);padding:25px;border-radius:18px;color:white}
+button{padding:12px;border:0;border-radius:10px;background:#6659ed;color:white;font-weight:bold}
+.books{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.book{background:white;padding:15px;border-radius:15px}
+.cover{height:110px;background:#e8e4ff;border-radius:12px;display:grid;place-items:center;font-size:45px}
+.book button{width:100%;margin-top:10px}
+nav{position:fixed;bottom:0;background:white;width:100%;padding:18px;display:flex;justify-content:space-around}
+nav a{color:#6659ed;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">GROVO.</div>
+<p>Your Learning, Your Growth.</p>
+<input id="search" placeholder="Search your books...">
+</header>
+<main>
+<div class="banner">
+<h2>Learn Something New!</h2>
+<p>Your journey to knowledge starts here.</p>
+<button onclick="document.getElementById('library').scrollIntoView()">Explore Books</button>
+</div>
+<h2>📚 Popular Books</h2>
+<div class="books" id="library">
+<div class="book"><div class="cover">📘</div><h3>Learn English</h3><p>English Learning</p><button onclick="alert('Coming Soon!')">Read Now</button></div>
+<div class="book"><div class="cover">📙</div><h3>Science Basics</h3><p>Science</p><button onclick="alert('Coming Soon!')">Read Now</button></div>
+<div class="book"><div class="cover">📗</div><h3>Computer Skills</h3><p>Technology</p><button onclick="alert('Coming Soon!')">Read Now</button></div>
+<div class="book"><div class="cover">📕</div><h3>General Knowledge</h3><p>GK</p><button onclick="alert('Coming Soon!')">Read Now</button></div>
+</div>
+</main>
+<nav>
+<a href="#">🏠 Home</a>
+<a href="#library">📚 Books</a>
+<a href="#">⭐ Progress</a>
+<a href="#">👤 Profile</a>
+</nav>
+<script>
+document.getElementById('search').addEventListener('input',function(){
+document.querySelectorAll('.book').forEach(b=>{
+b.style.display=b.innerText.toLowerCase().includes(this.value.toLowerCase())?'block':'none';
+});
+});
+</script>
+</body>
+</html>
