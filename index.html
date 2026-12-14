@@ -26,8 +26,8 @@ header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 2px 13px}.section-title{font-size:21px;margin:0}.see-all{color:#bd63ff;background:none;font-size:14px;padding:7px}
 .categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.category{min-height:132px;border-radius:19px;padding:13px 5px 12px;text-align:center;font-size:14px;line-height:1.25;background:linear-gradient(145deg,#174d70,#102b55);border:1px solid #2574a1;box-shadow:inset 0 1px #ffffff18}.category:nth-child(2){background:linear-gradient(145deg,#9417c9,#32136c);border-color:#a23fe5}.category:nth-child(3){background:linear-gradient(145deg,#39328e,#15194c);border-color:#5a50bc}.category:nth-child(4){background:linear-gradient(145deg,#573c9d,#211a58);border-color:#7957c9}.category:nth-child(5){background:linear-gradient(145deg,#0756b9,#10245f);border-color:#2478e8}.category:nth-child(6){background:linear-gradient(145deg,#8e204f,#40132f);border-color:#bd376a}.category .emoji{display:block;font-size:39px;margin-bottom:9px;filter:drop-shadow(0 3px 5px #0008)}.category.active{outline:2px solid #d18aff;outline-offset:1px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 17px}.filter{background:#201b4b;color:#ddd;border:1px solid #3a3272;border-radius:20px;padding:10px 15px;font-size:12px}.filter.active{background:linear-gradient(135deg,#a239f5,#6130d4);border-color:#b66aff}
-.books{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.book{position:relative;min-width:0;overflow:hidden;border-radius:17px;background:#111333;border:1px solid #47318e;box-shadow:0 5px 15px #0005}.cover{position:relative;width:100%;aspect-ratio: .69;background:linear-gradient(145deg,#1b1d55,#10102c);overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;display:block}.cover-fallback{height:100%;display:grid;place-items:center;font-size:48px;color:#b88bff}.book-badge{position:absolute;top:7px;right:6px;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800;background:#00c76a;color:white;box-shadow:0 2px 8px #0005}.book-badge.premium{background:#f01835}.book-actions{display:flex;gap:6px;padding:8px;justify-content:center;align-items:center;flex-wrap:wrap}.book-actions button{font-size:11px;padding:8px 10px;border-radius:9px;background:linear-gradient(135deg,#a43df3,#6230ce)}.book-actions .heart{background:#30265e;padding:8px 10px}.book-actions .delete{background:#a52a45}
-.empty{grid-column:1/-1;color:#aaa;text-align:center;padding:28px 12px;background:#141238;border-radius:15px}
+.books{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.book{position:relative;min-width:0;overflow:hidden;border-radius:17px;background:#111333;border:1px solid #47318e;box-shadow:0 5px 15px #0005}.cover{position:relative;width:100%;aspect-ratio: .69;background:linear-gradient(145deg,#1b1d55,#10102c);overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;display:block}.cover-fallback{height:100%;display:grid;place-items:center;font-size:48px;color:#b88bff}.book-badge{position:absolute;top:7px;right:6px;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800;background:#00c76a;color:white;box-shadow:0 2px 8px #0005}.book-badge.premium{background:#f01835}.book{cursor:pointer;transition:transform .18s,border-color .18s}.book:active{transform:scale(.98)}.book-actions{display:flex;gap:6px;padding:8px 8px 10px;justify-content:center;align-items:center;flex-wrap:wrap}.book-actions button{font-size:18px;line-height:1;padding:8px 15px;border-radius:20px;background:#30265e}.book-actions .heart{background:#30265e;color:#ff79b7}.book-actions .delete{background:#a52a45;font-size:11px}
+.purchase-modal{position:fixed;inset:0;z-index:100;background:#05051ddd;display:grid;place-items:center;padding:20px}.purchase-card{width:min(100%,360px);background:#171443;border:1px solid #7545c5;border-radius:20px;padding:22px;text-align:center;box-shadow:0 15px 50px #0009}.purchase-card h3{margin:0 0 9px;font-size:21px}.purchase-card p{color:#c8c4e4;font-size:13px;line-height:1.5}.buy-btn{width:100%;padding:13px;border-radius:12px;background:linear-gradient(135deg,#a43df3,#6230ce);font-size:14px}.close-btn{margin-top:9px;width:100%;padding:11px;border-radius:10px;background:#302044}.empty{grid-column:1/-1;color:#aaa;text-align:center;padding:28px 12px;background:#141238;border-radius:15px}
 .panel{background:#15133b;border:1px solid #49358c;border-radius:18px;padding:17px;margin-top:20px}.panel input,.panel select,.panel textarea{width:100%;padding:12px;margin:8px 0;background:#0d0d2b;border:1px solid #443578;color:white;border-radius:9px}.panel label{font-size:12px;color:#cdb9e9}.hidden{display:none!important}.msg{font-size:13px;color:#cba5ff;word-break:break-word}
 .instagram{display:inline-block;padding:10px 18px;border-radius:10px;background:linear-gradient(90deg,#833ab4,#e1306c,#f77737);color:white;text-decoration:none;font-size:13px;font-weight:bold}footer{text-align:center;color:#777;font-size:12px;padding:25px}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(12,13,48,.97);border:1px solid #5140a2;border-bottom:0;border-radius:22px 22px 0 0;display:flex;justify-content:space-around;padding:8px 2px 7px;z-index:30;backdrop-filter:blur(15px)}.bottom-nav button{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;color:#c1c2df;font-size:11px;padding:5px 3px;min-width:55px}.bottom-nav .nav-icon{font-size:24px;line-height:1.1}.bottom-nav button.active{color:#c14aff}
@@ -106,6 +106,15 @@ header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-
 
 <div style="text-align:center;margin:25px 0"><a class="instagram" href="https://www.instagram.com/ayush_official.xx/" target="_blank" rel="noopener noreferrer">📸 Follow Me on Instagram</a><p style="color:#aaa;font-size:11px">@ayush_official.xx</p></div>
 </main>
+<div id="purchaseModal" class="purchase-modal hidden" role="dialog" aria-modal="true" aria-labelledby="purchaseTitle">
+  <div class="purchase-card">
+    <div style="font-size:42px;margin-bottom:8px">🔒</div>
+    <h3 id="purchaseTitle">Premium Book</h3>
+    <p id="purchaseDescription">इस किताब को हमेशा के लिए अपनी लाइब्रेरी में जोड़ें।</p>
+    <button class="buy-btn" onclick="startPermanentPurchase()">खरीदें और हमेशा पढ़ें</button>
+    <button class="close-btn" onclick="closePurchaseModal()">अभी नहीं</button>
+  </div>
+</div>
 <footer>GROVO | Read • Learn • Earn<br>Learn Something New Every Day</footer>
 
 <nav class="bottom-nav">
@@ -156,14 +165,36 @@ function renderBooks(){
  if(!filtered.length){bookContainer.innerHTML='<div class="empty">📚 इस Category में अभी Books नहीं हैं।<br><br>Admin Dashboard से Book Upload करें।</div>';return;}
  filtered.forEach(book=>{
   const isFree=book.is_free===true||book.is_free==="true",liked=favorites.includes(book.id);
-  const card=document.createElement("div");card.className="book";
+  const card=document.createElement("div");card.className="book";card.setAttribute("role","button");card.setAttribute("tabindex","0");
+  card.setAttribute("aria-label",(isFree?"पढ़ें: ":"खरीदें: ")+(book.title||"Book"));
+  card.addEventListener("click",()=>handleBookClick(book.id));
+  card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();handleBookClick(book.id);}});
   const cover=book.cover_url?'<img src="'+escapeHTML(book.cover_url)+'" alt="'+escapeHTML(book.title||"Book Cover")+'">':'<div class="cover-fallback">📖</div>';
-  card.innerHTML='<div class="cover">'+cover+'<span class="book-badge '+(isFree?'':'premium')+'">'+(isFree?'Free':'Paid')+'</span></div>'+
-   '<div class="book-actions"><button onclick="openBook(\''+escapeHTML(book.id)+'\')">📖 Read</button><button class="heart" onclick="toggleFavorite(\''+escapeHTML(book.id)+'\')">'+(liked?'❤️':'♡')+'</button>'+
-   (user&&user.email===ADMIN_EMAIL?'<button class="delete" onclick="deleteBook(\''+escapeHTML(book.id)+'\')">Delete</button>':'')+'</div>';
+  card.innerHTML='<div class="cover">'+cover+'<span class="book-badge '+(isFree?'':'premium')+'">'+(isFree?'Free':'Paid')+'</span></div>'+ 
+   '<div class="book-actions"><button class="heart" aria-label="Like" title="Like">'+(liked?'♥':'♡')+'</button>'+ 
+   (user&&user.email===ADMIN_EMAIL?'<button class="delete">Delete Book</button>':'')+'</div>';
+  const likeButton=card.querySelector('.heart');
+  likeButton.addEventListener('click',e=>{e.stopPropagation();toggleFavorite(book.id);});
+  const deleteButton=card.querySelector('.delete');
+  if(deleteButton)deleteButton.addEventListener('click',e=>{e.stopPropagation();deleteBook(book.id);});
   bookContainer.appendChild(card);
  });
 }
+function handleBookClick(id){
+ const book=books.find(item=>String(item.id)===String(id));if(!book)return;
+ const isFree=book.is_free===true||book.is_free==="true";
+ if(isFree){openBook(id);return;}
+ window.selectedPurchaseBookId=id;
+ document.getElementById("purchaseTitle").textContent=book.title||"Premium Book";
+ document.getElementById("purchaseDescription").textContent="इस Premium किताब को हमेशा के लिए अपनी लाइब्रेरी में जोड़ने के लिए खरीदें।";
+ document.getElementById("purchaseModal").classList.remove("hidden");
+}
+function closePurchaseModal(){document.getElementById("purchaseModal").classList.add("hidden");}
+document.getElementById("purchaseModal").addEventListener("click",e=>{if(e.target.id==="purchaseModal")closePurchaseModal();});
+function startPermanentPurchase(){
+ alert("Razorpay से स्थायी खरीदारी की सुविधा अभी GROVO में कनेक्ट नहीं है। पेमेंट गेटवे और सुरक्षित सर्वर सेटअप होने के बाद ही भुगतान लेकर किताब अनलॉक की जा सकेगी।");
+}
+
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
 function toggleFavorite(id){if(favorites.includes(id))favorites=favorites.filter(item=>item!==id);else favorites.push(id);localStorage.setItem("grovo_favorites",JSON.stringify(favorites));renderBooks();}
 async function openBook(id){
