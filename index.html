@@ -1,402 +1,204 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100b24">
-<title>GROVO | Read Learn Earn</title>
+<meta name="theme-color" content="#080d35">
+<title>GROVO | Read • Learn • Earn</title>
 <link rel="manifest" href="manifest.json">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0d091b;color:white;font-family:Arial,sans-serif;padding-bottom:80px}
-header{display:flex;align-items:center;justify-content:space-between;padding:16px;background:#17102b;border-bottom:1px solid #30204c;position:sticky;top:0;z-index:5}
-.logo{font-size:25px;font-weight:bold;color:#b98aff}
-.logo span{color:white}
-button,a{cursor:pointer}
-button{border:0;border-radius:10px;padding:11px 15px;color:white;background:#8247e5;font-weight:bold}
-.container{padding:16px;max-width:900px;margin:auto}
-.hero{background:linear-gradient(135deg,#48217c,#19102d,#211448);border:1px solid #563586;border-radius:18px;padding:24px 18px;margin-bottom:20px}
-.hero h1{font-size:26px;margin:0 0 10px}
-.hero p{color:#ddd;line-height:1.5}
-.tag{color:#cdaaff;font-size:12px}
-.search{width:100%;padding:14px;border-radius:12px;border:1px solid #45335d;background:#1a1230;color:white;margin:12px 0 18px;font-size:15px}
-.section-title{font-size:19px;margin:22px 0 13px}
-.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.category{background:#1a1230;border:1px solid #3a2857;border-radius:12px;padding:15px 5px;text-align:center;font-size:13px;color:#eee}
-.category.active{background:#6e35b5;border-color:#b98aff}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.filter{background:#24183a;color:#ddd}
-.filter.active{background:#8247e5}
-.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.book{min-width:0;background:#191128;border:1px solid #302044;border-radius:14px;overflow:hidden}
-.cover{width:100%;height:190px;background:#17102b;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:35px;color:#cba5ff}
-.cover img{width:100%;height:100%;object-fit:contain;display:block}
-.book-info{padding:12px}
-.book h3{font-size:15px;margin:0 0 8px;overflow-wrap:anywhere}
-.book p{font-size:12px;color:#aaa;line-height:1.5;overflow-wrap:anywhere}
-.book-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.book-actions button{font-size:11px;padding:9px 10px}
-.free{color:#72e9a0;font-size:11px}
-.paid{color:#ffce6a;font-size:11px}
-.heart{background:#302044}
-.empty{color:#aaa;text-align:center;padding:25px}
-.panel{background:#191128;border:1px solid #3a2857;border-radius:15px;padding:17px;margin-top:20px}
-.panel input,.panel select,.panel textarea{width:100%;padding:12px;margin:8px 0;background:#0e091b;border:1px solid #44305f;color:white;border-radius:9px}
-.panel label{font-size:12px;color:#cdb9e9}
-.hidden{display:none!important}
-.msg{font-size:13px;color:#cba5ff;word-break:break-word}
-.instagram{display:inline-block;padding:10px 18px;border-radius:10px;background:linear-gradient(90deg,#833ab4,#e1306c,#f77737);color:white;text-decoration:none;font-size:13px;font-weight:bold}
-footer{text-align:center;color:#777;font-size:12px;padding:25px}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#17102b;border-top:1px solid #302044;display:flex;justify-content:space-around;padding:12px 4px;z-index:10}
-.bottom-nav button{background:none;color:#bbb;font-size:12px;padding:8px}
-@media(min-width:650px){
-.books{grid-template-columns:repeat(3,minmax(0,1fr))}
-.cover{height:220px}
-.categories{grid-template-columns:repeat(6,1fr)}
-}
+:root{--bg:#080b2a;--panel:#111744;--purple:#9b35f5;--violet:#6d2be8;--line:#392b82;--muted:#b9b8d5}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#17145a 0%,#090c30 45%,#07091f 100%);color:#fff;font-family:Arial,sans-serif;padding-bottom:92px}
+button,a{cursor:pointer}button{border:0;color:white;font-weight:700}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;background:rgba(5,10,47,.96);border-bottom:1px solid #302879;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand-icon{font-size:42px;line-height:1;filter:drop-shadow(0 0 10px #873bff)}.logo{font-size:30px;font-weight:900;letter-spacing:1px;color:#fff}.logo span{color:#a43cff}.tagline{font-size:11px;color:#eee;letter-spacing:.4px;margin-top:1px}
+.header-actions{display:flex;align-items:center;gap:7px}.icon-btn{width:42px;height:42px;border-radius:50%;background:transparent;font-size:23px;color:white}.admin-login{background:linear-gradient(135deg,#a63cff,#6431d6);padding:11px 14px;border-radius:12px;font-size:12px;white-space:nowrap}
+.container{width:min(100%,1100px);margin:auto;padding:15px 16px}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:250px;border:1px solid #6639bd;border-radius:25px;padding:24px 22px;margin:4px 0 22px;background:radial-gradient(circle at 78% 40%,#0875e9 0%,transparent 34%),linear-gradient(115deg,#05091f 0%,#101b59 58%,#351078 100%);box-shadow:0 10px 35px #05051f}
+.hero:before{content:"";position:absolute;z-index:-1;right:-25px;bottom:-55px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,#1cff78 0%,#00a9e8 32%,transparent 70%);opacity:.55}
+.hero:after{content:"↗";position:absolute;right:25px;top:12px;font-size:115px;font-weight:900;color:#ffe34a;text-shadow:0 0 18px #ff9c00;transform:rotate(-8deg);opacity:.9}
+.hero-copy{position:relative;z-index:1;max-width:68%}.tag{font-size:11px;letter-spacing:1.5px;color:#d4b5ff}.hero h1{font-size:clamp(26px,5vw,43px);line-height:1.12;margin:12px 0;color:#fff}.hero h1 strong{color:#ffdf25}.hero p{font-size:14px;line-height:1.55;color:#e4e5ff;margin:0 0 17px}.primary-btn{background:#ffdb19;color:#211300;border-radius:30px;padding:12px 22px;font-size:14px;box-shadow:0 5px 18px #f7b90055}
+.hero-art{position:absolute;right:7%;bottom:0;font-size:100px;filter:drop-shadow(0 8px 12px #0008);opacity:.95}
+.dots{display:flex;justify-content:center;gap:10px;margin:-8px 0 20px}.dots i{width:9px;height:9px;background:#57528c;border-radius:50%}.dots i:first-child{width:25px;background:#a333ff;border-radius:9px}
+.search{width:100%;padding:15px 17px;border-radius:15px;border:1px solid #45358e;background:#17143c;color:white;margin:4px 0 20px;font-size:15px;outline:none}.search:focus{border-color:#a34bff;box-shadow:0 0 0 3px #8a37ff22}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 2px 13px}.section-title{font-size:21px;margin:0}.see-all{color:#bd63ff;background:none;font-size:14px;padding:7px}
+.categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.category{min-height:132px;border-radius:19px;padding:13px 5px 12px;text-align:center;font-size:14px;line-height:1.25;background:linear-gradient(145deg,#174d70,#102b55);border:1px solid #2574a1;box-shadow:inset 0 1px #ffffff18}.category:nth-child(2){background:linear-gradient(145deg,#9417c9,#32136c);border-color:#a23fe5}.category:nth-child(3){background:linear-gradient(145deg,#39328e,#15194c);border-color:#5a50bc}.category:nth-child(4){background:linear-gradient(145deg,#573c9d,#211a58);border-color:#7957c9}.category:nth-child(5){background:linear-gradient(145deg,#0756b9,#10245f);border-color:#2478e8}.category:nth-child(6){background:linear-gradient(145deg,#8e204f,#40132f);border-color:#bd376a}.category .emoji{display:block;font-size:39px;margin-bottom:9px;filter:drop-shadow(0 3px 5px #0008)}.category.active{outline:2px solid #d18aff;outline-offset:1px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 17px}.filter{background:#201b4b;color:#ddd;border:1px solid #3a3272;border-radius:20px;padding:10px 15px;font-size:12px}.filter.active{background:linear-gradient(135deg,#a239f5,#6130d4);border-color:#b66aff}
+.books{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.book{position:relative;min-width:0;overflow:hidden;border-radius:17px;background:#111333;border:1px solid #47318e;box-shadow:0 5px 15px #0005}.cover{position:relative;width:100%;aspect-ratio: .69;background:linear-gradient(145deg,#1b1d55,#10102c);overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;display:block}.cover-fallback{height:100%;display:grid;place-items:center;font-size:48px;color:#b88bff}.book-badge{position:absolute;top:7px;right:6px;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800;background:#00c76a;color:white;box-shadow:0 2px 8px #0005}.book-badge.premium{background:#f01835}.book-actions{display:flex;gap:6px;padding:8px;justify-content:center;align-items:center;flex-wrap:wrap}.book-actions button{font-size:11px;padding:8px 10px;border-radius:9px;background:linear-gradient(135deg,#a43df3,#6230ce)}.book-actions .heart{background:#30265e;padding:8px 10px}.book-actions .delete{background:#a52a45}
+.empty{grid-column:1/-1;color:#aaa;text-align:center;padding:28px 12px;background:#141238;border-radius:15px}
+.panel{background:#15133b;border:1px solid #49358c;border-radius:18px;padding:17px;margin-top:20px}.panel input,.panel select,.panel textarea{width:100%;padding:12px;margin:8px 0;background:#0d0d2b;border:1px solid #443578;color:white;border-radius:9px}.panel label{font-size:12px;color:#cdb9e9}.hidden{display:none!important}.msg{font-size:13px;color:#cba5ff;word-break:break-word}
+.instagram{display:inline-block;padding:10px 18px;border-radius:10px;background:linear-gradient(90deg,#833ab4,#e1306c,#f77737);color:white;text-decoration:none;font-size:13px;font-weight:bold}footer{text-align:center;color:#777;font-size:12px;padding:25px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(12,13,48,.97);border:1px solid #5140a2;border-bottom:0;border-radius:22px 22px 0 0;display:flex;justify-content:space-around;padding:8px 2px 7px;z-index:30;backdrop-filter:blur(15px)}.bottom-nav button{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;color:#c1c2df;font-size:11px;padding:5px 3px;min-width:55px}.bottom-nav .nav-icon{font-size:24px;line-height:1.1}.bottom-nav button.active{color:#c14aff}
+@media(max-width:390px){header{padding:11px 12px}.logo{font-size:25px}.brand-icon{font-size:35px}.header-actions{gap:2px}.icon-btn{width:34px}.admin-login{padding:10px;font-size:11px}.container{padding:12px}.hero{padding:20px 16px;min-height:225px}.hero-copy{max-width:75%}.hero-art{font-size:70px;right:2%}.categories{gap:7px}.category{min-height:116px;font-size:12px}.category .emoji{font-size:32px}.books{gap:8px}.book{border-radius:13px}.book-actions{padding:6px 3px;gap:4px}.book-actions button{font-size:10px;padding:7px 8px}}
+@media(min-width:700px){.container{padding:22px}.hero{min-height:310px;padding:34px}.hero-art{font-size:150px}.categories{gap:14px}.category{min-height:150px;font-size:16px}.books{gap:17px}.bottom-nav{left:50%;transform:translateX(-50%);width:min(100%,700px)}}
 </style>
 </head>
-
 <body>
 <header>
-<div class="logo">GROVO <span>|</span></div>
-<button onclick="showLogin()">Admin Login</button>
+  <div class="brand"><div class="brand-icon">📖</div><div><div class="logo">GRO<span>VO</span></div><div class="tagline">Read • Learn • Earn</div></div></div>
+  <div class="header-actions">
+    <button class="icon-btn" aria-label="Search" onclick="document.getElementById('search').focus()">⌕</button>
+    <button class="icon-btn" aria-label="Notifications" onclick="alert('आपके लिए अभी कोई नई सूचना नहीं है।')">♧</button>
+    <button class="icon-btn" aria-label="Profile" onclick="showLogin()">●</button>
+    <button class="admin-login" onclick="showLogin()">Admin Login</button>
+  </div>
 </header>
 
 <main class="container">
 <section class="hero">
-<div class="tag">READ • LEARN • GROW</div>
-<h1>₹0 से पैसे कमाने के तरीके</h1>
-<p>नई Skills सीखो, Knowledge बढ़ाओ और अपनी सफलता की शुरुआत करो।</p>
-<button onclick="document.getElementById('bookSection').scrollIntoView({behavior:'smooth'})">Explore Books →</button>
+  <div class="hero-copy">
+    <div class="tag">READ • LEARN • GROW</div>
+    <h1><strong>₹0</strong> से पैसे कमाने के तरीके</h1>
+    <p>अब सपना नहीं, हकीकत बनाएं! नई Skills सीखो और अपनी सफलता की शुरुआत करो।</p>
+    <button class="primary-btn" onclick="document.getElementById('bookSection').scrollIntoView({behavior:'smooth'})">अभी पढ़ें →</button>
+  </div>
+  <div class="hero-art" aria-hidden="true">💰</div>
 </section>
+<div class="dots"><i></i><i></i><i></i><i></i></div>
 
 <input class="search" id="search" placeholder="🔍 Book या Topic Search करो...">
 
-<h2 class="section-title">Explore Categories</h2>
+<div class="section-head"><h2 class="section-title">📚 श्रेणियाँ (Categories)</h2><button class="see-all" onclick="clearCategory()">सभी देखें →</button></div>
 <div class="categories">
-<button class="category active" data-category="">📚 All Books</button>
-<button class="category" data-category="Finance">💰 Finance</button>
-<button class="category" data-category="Online Earning">📱 Online Earning</button>
-<button class="category" data-category="Business">🚀 Business</button>
-<button class="category" data-category="Motivation">🔥 Motivation</button>
-<button class="category" data-category="Knowledge">🧠 Knowledge</button>
+  <button class="category" data-category="Finance"><span class="emoji">💰</span>पैसे और<br>फाइनेंस</button>
+  <button class="category" data-category="Online Earning"><span class="emoji">💻</span>ऑनलाइन<br>कमाई</button>
+  <button class="category" data-category="Business"><span class="emoji">💼</span>बिजनेस और<br>स्टार्टअप</button>
+  <button class="category" data-category="Motivation"><span class="emoji">💡</span>सफलता और<br>मोटिवेशन</button>
+  <button class="category" data-category="Knowledge"><span class="emoji">🧠</span>ज्ञान और<br>व्यक्तित्व विकास</button>
+  <button class="category" data-category="free"><span class="emoji">🎁</span>फ्री किताबें</button>
 </div>
 
-<h2 class="section-title" id="bookSection">📖 Books Library</h2>
+<div class="section-head"><h2 class="section-title" id="bookSection">🔥 पॉपुलर e-Books</h2><button class="see-all" onclick="setFilter('all')">और देखें →</button></div>
 <div class="filters">
-<button class="filter active" data-filter="all">All</button>
-<button class="filter" data-filter="free">Free Books</button>
-<button class="filter" data-filter="paid">Premium</button>
-<button class="filter" data-filter="fav">❤️ Favourites</button>
+  <button class="filter active" data-filter="all">All</button>
+  <button class="filter" data-filter="free">Free Books</button>
+  <button class="filter" data-filter="paid">Premium</button>
+  <button class="filter" data-filter="fav">❤️ Favourites</button>
 </div>
-
 <div class="books" id="books"></div>
 <div class="msg" id="loadMsg"></div>
 
 <div id="loginPanel" class="panel hidden">
-<h2>🔐 Admin Login</h2>
-<p style="color:#aaa;font-size:13px">GROVO Admin Account से Login करें।</p>
+<h2>🔐 Admin Login</h2><p style="color:#aaa;font-size:13px">GROVO Admin Account से Login करें।</p>
 <form id="loginForm">
-<label>Email</label>
-<input type="email" id="email" placeholder="Admin Email" required>
-<label>Password</label>
-<input type="password" id="password" placeholder="Password" required>
-<button type="submit" id="loginBtn">Login</button>
-<button type="button" onclick="hideLogin()" style="background:#302044">Close</button>
-</form>
-<p class="msg" id="loginMsg"></p>
+<label>Email</label><input type="email" id="email" placeholder="Admin Email" required>
+<label>Password</label><input type="password" id="password" placeholder="Password" required>
+<button type="submit" id="loginBtn">Login</button><button type="button" onclick="hideLogin()" style="background:#302044">Close</button>
+</form><p class="msg" id="loginMsg"></p>
 </div>
 
 <div id="adminPanel" class="panel hidden">
-<h2>⚙️ GROVO Admin Dashboard</h2>
-<p class="msg" id="adminMsg">Admin Login सफल!</p>
-<h3>📚 Add New Book</h3>
+<h2>⚙️ GROVO Admin Dashboard</h2><p class="msg" id="adminMsg">Admin Login सफल!</p><h3>📚 Add New Book</h3>
 <form id="uploadForm">
-<label>Book Title</label>
-<input id="bookTitle" required placeholder="Book का नाम">
-<label>Author</label>
-<input id="bookAuthor" placeholder="Author Name">
-<label>Category</label>
-<select id="bookCategory" required>
-<option value="Finance">Finance</option>
-<option value="Online Earning">Online Earning</option>
-<option value="Business">Business</option>
-<option value="Motivation">Motivation</option>
-<option value="Knowledge">Knowledge</option>
-</select>
-<label>Language</label>
-<select id="bookLanguage">
-<option value="Hindi">Hindi</option>
-<option value="English">English</option>
-<option value="Hinglish">Hinglish</option>
-</select>
-<label>Description</label>
-<textarea id="bookDescription" placeholder="Book के बारे में लिखें"></textarea>
-<label>Book PDF</label>
-<input type="file" id="bookPDF" accept=".pdf,application/pdf" required>
-<label>Book Cover (Optional)</label>
-<input type="file" id="bookCover" accept="image/*">
-<label>Book Type</label>
-<select id="bookFree">
-<option value="true">Free Book</option>
-<option value="false">Premium Book</option>
-</select>
+<label>Book Title</label><input id="bookTitle" required placeholder="Book का नाम">
+<label>Author</label><input id="bookAuthor" placeholder="Author Name">
+<label>Category</label><select id="bookCategory" required><option value="Finance">Finance</option><option value="Online Earning">Online Earning</option><option value="Business">Business</option><option value="Motivation">Motivation</option><option value="Knowledge">Knowledge</option></select>
+<label>Language</label><select id="bookLanguage"><option value="Hindi">Hindi</option><option value="English">English</option><option value="Hinglish">Hinglish</option></select>
+<label>Description</label><textarea id="bookDescription" placeholder="Book के बारे में लिखें"></textarea>
+<label>Book PDF</label><input type="file" id="bookPDF" accept=".pdf,application/pdf" required>
+<label>Book Cover (Optional)</label><input type="file" id="bookCover" accept="image/*">
+<label>Book Type</label><select id="bookFree"><option value="true">Free Book</option><option value="false">Premium Book</option></select>
 <button type="submit" id="uploadBtn">Upload Book</button>
-</form>
-<button onclick="adminLogout()" style="background:#a52a45;margin-top:15px">Admin Logout</button>
+</form><button onclick="adminLogout()" style="background:#a52a45;margin-top:15px">Admin Logout</button>
 </div>
 
-<div style="text-align:center;margin:25px 0">
-<a class="instagram" href="https://www.instagram.com/ayush_official.xx/" target="_blank" rel="noopener noreferrer">📸 Follow Me on Instagram</a>
-<p style="color:#aaa;font-size:11px">@ayush_official.xx</p>
-</div>
+<div style="text-align:center;margin:25px 0"><a class="instagram" href="https://www.instagram.com/ayush_official.xx/" target="_blank" rel="noopener noreferrer">📸 Follow Me on Instagram</a><p style="color:#aaa;font-size:11px">@ayush_official.xx</p></div>
 </main>
+<footer>GROVO | Read • Learn • Earn<br>Learn Something New Every Day</footer>
 
-<footer>GROVO | Read Learn Earn<br>Learn Something New Every Day</footer>
-
-<div class="bottom-nav">
-<button onclick="goHome()">🏠 Home</button>
-<button onclick="setFilter('free')">📚 Free Books</button>
-<button onclick="showLogin()">🔐 Admin</button>
-</div>
+<nav class="bottom-nav">
+<button class="active" onclick="goHome()"><span class="nav-icon">⌂</span>होम</button>
+<button onclick="setFilter('fav')"><span class="nav-icon">📖</span>मेरी किताबें</button>
+<button onclick="setFilter('paid')"><span class="nav-icon">🛍</span>खरीदें</button>
+<button onclick="showLogin()"><span class="nav-icon">♛</span>प्रोफाइल</button>
+<button onclick="document.getElementById('adminPanel').classList.toggle('hidden');document.getElementById('adminPanel').scrollIntoView({behavior:'smooth'})"><span class="nav-icon">⚙</span>सेटिंग्स</button>
+</nav>
 
 <script>
 const SUPABASE_URL = "https://ypbhqjqzfzwiaxaxurgj.supabase.co";
 const SUPABASE_KEY = "sb_publishable_iImchnTFtaI7djZdndXDeg_34b9HIgZ";
 const ADMIN_EMAIL = "akmr7061@gmail.com";
 const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
-let books=[];
-let user=null;
-let activeCategory="";
-let activeFilter="all";
-let searchText="";
+let books=[],user=null,activeCategory="",activeFilter="all",searchText="";
 let favorites=JSON.parse(localStorage.getItem("grovo_favorites")||"[]");
+const bookContainer=document.getElementById("books"),loadMsg=document.getElementById("loadMsg");
 
-const bookContainer=document.getElementById("books");
-const loadMsg=document.getElementById("loadMsg");
-
-function goHome(){
-activeCategory="";
-activeFilter="all";
-document.getElementById("search").value="";
-searchText="";
-updateButtons();
-renderBooks();
-window.scrollTo({top:0,behavior:"smooth"});
-}
-function showLogin(){
-document.getElementById("loginPanel").classList.remove("hidden");
-document.getElementById("loginPanel").scrollIntoView({behavior:"smooth"});
-}
+function goHome(){activeCategory="";activeFilter="all";document.getElementById("search").value="";searchText="";updateButtons();renderBooks();window.scrollTo({top:0,behavior:"smooth"});}
+function clearCategory(){activeCategory="";updateButtons();renderBooks();}
+function showLogin(){document.getElementById("loginPanel").classList.remove("hidden");document.getElementById("loginPanel").scrollIntoView({behavior:"smooth"});}
 function hideLogin(){document.getElementById("loginPanel").classList.add("hidden");}
-
 function updateButtons(){
-document.querySelectorAll(".category").forEach(btn=>btn.classList.toggle("active",btn.dataset.category===activeCategory));
-document.querySelectorAll(".filter").forEach(btn=>btn.classList.toggle("active",btn.dataset.filter===activeFilter));
+ document.querySelectorAll(".category").forEach(btn=>btn.classList.toggle("active",btn.dataset.category===activeCategory));
+ document.querySelectorAll(".filter").forEach(btn=>btn.classList.toggle("active",btn.dataset.filter===activeFilter));
 }
-function setFilter(filter){
-activeFilter=filter;
-updateButtons();
-renderBooks();
-document.getElementById("bookSection").scrollIntoView({behavior:"smooth"});
-}
-document.querySelectorAll(".category").forEach(btn=>{
-btn.addEventListener("click",()=>{
-activeCategory=btn.dataset.category;
-updateButtons();
-renderBooks();
-document.getElementById("bookSection").scrollIntoView({behavior:"smooth"});
-});
-});
+function setFilter(filter){activeFilter=filter;activeCategory="";updateButtons();renderBooks();document.getElementById("bookSection").scrollIntoView({behavior:"smooth"});}
+document.querySelectorAll(".category").forEach(btn=>btn.addEventListener("click",()=>{const val=btn.dataset.category;activeCategory=val==="free"?"":val;if(val==="free")activeFilter="free";else activeFilter="all";updateButtons();renderBooks();document.getElementById("bookSection").scrollIntoView({behavior:"smooth"});}));
 document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>setFilter(btn.dataset.filter)));
-document.getElementById("search").addEventListener("input",e=>{
-searchText=e.target.value.toLowerCase().trim();
-renderBooks();
-});
+document.getElementById("search").addEventListener("input",e=>{searchText=e.target.value.toLowerCase().trim();renderBooks();});
 
 async function loadBooks(){
-loadMsg.textContent="Books लोड हो रही हैं...";
-const {data,error}=await db.from("books").select("*").order("created_at",{ascending:false});
-if(error){
-loadMsg.textContent="Supabase Error: "+error.message;
-books=[];
-renderBooks();
-return;
+ loadMsg.textContent="Books लोड हो रही हैं...";
+ const {data,error}=await db.from("books").select("*").order("created_at",{ascending:false});
+ if(error){loadMsg.textContent="Supabase Error: "+error.message;books=[];renderBooks();return;}
+ books=data||[];loadMsg.textContent="";renderBooks();
 }
-books=data||[];
-loadMsg.textContent="";
-renderBooks();
-}
-
 function renderBooks(){
-bookContainer.innerHTML="";
-let filtered=books.filter(book=>{
-const categoryMatch=!activeCategory||book.category===activeCategory;
-const searchMatch=(book.title||"").toLowerCase().includes(searchText)||(book.author||"").toLowerCase().includes(searchText)||(book.description||"").toLowerCase().includes(searchText);
-const isFree=book.is_free===true||book.is_free==="true";
-let filterMatch=true;
-if(activeFilter==="free")filterMatch=isFree;
-if(activeFilter==="paid")filterMatch=!isFree;
-if(activeFilter==="fav")filterMatch=favorites.includes(book.id);
-return categoryMatch&&searchMatch&&filterMatch;
-});
-if(filtered.length===0){
-bookContainer.innerHTML='<div class="empty">📚 इस Category में अभी Books नहीं हैं।<br><br>Admin Dashboard से Book Upload करें।</div>';
-return;
+ bookContainer.innerHTML="";
+ const filtered=books.filter(book=>{
+  const categoryMatch=!activeCategory||book.category===activeCategory;
+  const searchMatch=(book.title||"").toLowerCase().includes(searchText)||(book.author||"").toLowerCase().includes(searchText)||(book.description||"").toLowerCase().includes(searchText);
+  const isFree=book.is_free===true||book.is_free==="true";
+  let filterMatch=true;if(activeFilter==="free")filterMatch=isFree;if(activeFilter==="paid")filterMatch=!isFree;if(activeFilter==="fav")filterMatch=favorites.includes(book.id);
+  return categoryMatch&&searchMatch&&filterMatch;
+ });
+ if(!filtered.length){bookContainer.innerHTML='<div class="empty">📚 इस Category में अभी Books नहीं हैं।<br><br>Admin Dashboard से Book Upload करें।</div>';return;}
+ filtered.forEach(book=>{
+  const isFree=book.is_free===true||book.is_free==="true",liked=favorites.includes(book.id);
+  const card=document.createElement("div");card.className="book";
+  const cover=book.cover_url?'<img src="'+escapeHTML(book.cover_url)+'" alt="'+escapeHTML(book.title||"Book Cover")+'">':'<div class="cover-fallback">📖</div>';
+  card.innerHTML='<div class="cover">'+cover+'<span class="book-badge '+(isFree?'':'premium')+'">'+(isFree?'Free':'Paid')+'</span></div>'+
+   '<div class="book-actions"><button onclick="openBook(\''+escapeHTML(book.id)+'\')">📖 Read</button><button class="heart" onclick="toggleFavorite(\''+escapeHTML(book.id)+'\')">'+(liked?'❤️':'♡')+'</button>'+
+   (user&&user.email===ADMIN_EMAIL?'<button class="delete" onclick="deleteBook(\''+escapeHTML(book.id)+'\')">Delete</button>':'')+'</div>';
+  bookContainer.appendChild(card);
+ });
 }
-filtered.forEach(book=>{
-const isFree=book.is_free===true||book.is_free==="true";
-const liked=favorites.includes(book.id);
-const cover=`
-<div class="cover">
-${book.cover_url?'<img src="'+escapeHTML(book.cover_url)+'" alt="Book Cover">':'📖'}
-</div>`;
-const card=document.createElement("div");
-card.className="book";
-card.innerHTML=`
-${cover}
-<div class="book-info">
-<h3>${escapeHTML(book.title||"Untitled Book")}</h3>
-<p>${escapeHTML(book.author||"GROVO Library")}<br>${escapeHTML(book.category||"Knowledge")} • ${escapeHTML(book.language||"Hindi")}</p>
-<p>${escapeHTML(book.description||"")}</p>
-<div class="book-actions">
-<button onclick="openBook('${book.id}')">📖 Read</button>
-<button class="heart" onclick="toggleFavorite('${book.id}')">${liked?"❤️":"🤍"}</button>
-${isFree?'<span class="free">FREE</span>':'<span class="paid">PREMIUM</span>'}
-</div>
-${user&&user.email===ADMIN_EMAIL?`<button style="background:#a52a45;margin-top:10px" onclick="deleteBook('${book.id}')">Delete Book</button>`:""}
-</div>`;
-bookContainer.appendChild(card);
-});
-}
-
-function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-}
-function toggleFavorite(id){
-if(favorites.includes(id))favorites=favorites.filter(item=>item!==id);
-else favorites.push(id);
-localStorage.setItem("grovo_favorites",JSON.stringify(favorites));
-renderBooks();
-}
-
+function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
+function toggleFavorite(id){if(favorites.includes(id))favorites=favorites.filter(item=>item!==id);else favorites.push(id);localStorage.setItem("grovo_favorites",JSON.stringify(favorites));renderBooks();}
 async function openBook(id){
-const book=books.find(item=>String(item.id)===String(id));
-if(!book)return;
-if(book.is_free===false||book.is_free==="false"){alert("यह Premium Book है।");return;}
-if(!book.pdf_path){alert("इस Book की PDF अभी उपलब्ध नहीं है।");return;}
-const {data,error}=await db.storage.from("book-pdfs").createSignedUrl(book.pdf_path,3600);
-if(error){alert("PDF Error: "+error.message);return;}
-window.open(data.signedUrl,"_blank");
+ const book=books.find(item=>String(item.id)===String(id));if(!book)return;
+ if(book.is_free===false||book.is_free==="false"){alert("यह Premium Book है।");return;}
+ if(!book.pdf_path){alert("इस Book की PDF अभी उपलब्ध नहीं है।");return;}
+ const {data,error}=await db.storage.from("book-pdfs").createSignedUrl(book.pdf_path,3600);
+ if(error){alert("PDF Error: "+error.message);return;}window.open(data.signedUrl,"_blank");
 }
-
 document.getElementById("loginForm").addEventListener("submit",async e=>{
-e.preventDefault();
-const emailInput=document.getElementById("email");
-const passwordInput=document.getElementById("password");
-const msg=document.getElementById("loginMsg");
-const loginBtn=document.getElementById("loginBtn");
-msg.textContent="Login हो रहा है...";
-loginBtn.disabled=true;
-try{
-const {data,error}=await db.auth.signInWithPassword({email:emailInput.value.trim(),password:passwordInput.value});
-if(error){msg.textContent="Login Error: "+error.message;return;}
-if(!data.user||data.user.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
-await db.auth.signOut();
-msg.textContent="यह Admin अकाउंट नहीं है।";
-return;
-}
-user=data.user;
-document.getElementById("adminPanel").classList.remove("hidden");
-document.getElementById("loginPanel").classList.add("hidden");
-document.getElementById("adminMsg").textContent="Admin Login सफल!";
-renderBooks();
-document.getElementById("adminPanel").scrollIntoView({behavior:"smooth"});
-}catch(err){msg.textContent="Error: "+err.message;}
-finally{loginBtn.disabled=false;}
+ e.preventDefault();const emailInput=document.getElementById("email"),passwordInput=document.getElementById("password"),msg=document.getElementById("loginMsg"),loginBtn=document.getElementById("loginBtn");
+ msg.textContent="Login हो रहा है...";loginBtn.disabled=true;
+ try{
+  const {data,error}=await db.auth.signInWithPassword({email:emailInput.value.trim(),password:passwordInput.value});
+  if(error){msg.textContent="Login Error: "+error.message;return;}
+  if(!data.user||data.user.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){await db.auth.signOut();msg.textContent="यह Admin अकाउंट नहीं है।";return;}
+  user=data.user;document.getElementById("adminPanel").classList.remove("hidden");document.getElementById("loginPanel").classList.add("hidden");document.getElementById("adminMsg").textContent="Admin Login सफल!";renderBooks();document.getElementById("adminPanel").scrollIntoView({behavior:"smooth"});
+ }catch(err){msg.textContent="Error: "+err.message;}finally{loginBtn.disabled=false;}
 });
-
 document.getElementById("uploadForm").addEventListener("submit",async e=>{
-e.preventDefault();
-if(!user||user.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){alert("पहले Admin Login करें।");return;}
-const title=document.getElementById("bookTitle").value.trim();
-const author=document.getElementById("bookAuthor").value.trim();
-const category=document.getElementById("bookCategory").value;
-const language=document.getElementById("bookLanguage").value;
-const description=document.getElementById("bookDescription").value.trim();
-const pdfFile=document.getElementById("bookPDF").files[0];
-const coverFile=document.getElementById("bookCover").files[0];
-const isFree=document.getElementById("bookFree").value==="true";
-const btn=document.getElementById("uploadBtn");
-const msg=document.getElementById("adminMsg");
-if(!pdfFile){msg.textContent="PDF File चुनें।";return;}
-btn.disabled=true;
-msg.textContent="Book Upload हो रही है...";
-try{
-const pdfPath=Date.now()+"_"+pdfFile.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-const pdfUpload=await db.storage.from("book-pdfs").upload(pdfPath,pdfFile);
-if(pdfUpload.error)throw pdfUpload.error;
-let coverURL="";
-if(coverFile){
-const coverPath=Date.now()+"_"+coverFile.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-const coverUpload=await db.storage.from("book-covers").upload(coverPath,coverFile);
-if(coverUpload.error)throw coverUpload.error;
-coverURL=db.storage.from("book-covers").getPublicUrl(coverPath).data.publicUrl;
-}
-const {error}=await db.from("books").insert({
-title,author,category,language,description,
-pdf_path:pdfPath,cover_url:coverURL,is_free:isFree
+ e.preventDefault();if(!user||user.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){alert("पहले Admin Login करें।");return;}
+ const title=document.getElementById("bookTitle").value.trim(),author=document.getElementById("bookAuthor").value.trim(),category=document.getElementById("bookCategory").value,language=document.getElementById("bookLanguage").value,description=document.getElementById("bookDescription").value.trim(),pdfFile=document.getElementById("bookPDF").files[0],coverFile=document.getElementById("bookCover").files[0],isFree=document.getElementById("bookFree").value==="true",btn=document.getElementById("uploadBtn"),msg=document.getElementById("adminMsg");
+ if(!pdfFile){msg.textContent="PDF File चुनें।";return;}btn.disabled=true;msg.textContent="Book Upload हो रही है...";
+ try{
+  const pdfPath=Date.now()+"_"+pdfFile.name.replace(/[^a-zA-Z0-9._-]/g,"_"),pdfUpload=await db.storage.from("book-pdfs").upload(pdfPath,pdfFile);if(pdfUpload.error)throw pdfUpload.error;
+  let coverURL="";if(coverFile){const coverPath=Date.now()+"_"+coverFile.name.replace(/[^a-zA-Z0-9._-]/g,"_"),coverUpload=await db.storage.from("book-covers").upload(coverPath,coverFile);if(coverUpload.error)throw coverUpload.error;coverURL=db.storage.from("book-covers").getPublicUrl(coverPath).data.publicUrl;}
+  const {error}=await db.from("books").insert({title,author,category,language,description,pdf_path:pdfPath,cover_url:coverURL,is_free:isFree});if(error)throw error;
+  msg.textContent="Book सफलतापूर्वक Upload हो गई!";document.getElementById("uploadForm").reset();await loadBooks();
+ }catch(err){msg.textContent="Upload Error: "+err.message;}finally{btn.disabled=false;}
 });
-if(error)throw error;
-msg.textContent="Book सफलतापूर्वक Upload हो गई!";
-document.getElementById("uploadForm").reset();
-await loadBooks();
-}catch(err){
-msg.textContent="Upload Error: "+err.message;
-}finally{btn.disabled=false;}
-});
-
-async function deleteBook(id){
-if(!confirm("क्या आप यह Book Delete करना चाहते हैं?"))return;
-const {error}=await db.from("books").delete().eq("id",id);
-if(error){alert("Delete Error: "+error.message);return;}
-alert("Book Delete हो गई।");
-await loadBooks();
-}
-
-async function adminLogout(){
-await db.auth.signOut();
-user=null;
-document.getElementById("adminPanel").classList.add("hidden");
-document.getElementById("loginPanel").classList.remove("hidden");
-document.getElementById("loginMsg").textContent="Logout सफल!";
-renderBooks();
-}
-
-async function restore(){
-const {data,error}=await db.auth.getSession();
-if(!error&&data.session){
-const currentUser=data.session.user;
-if(currentUser.email.toLowerCase()===ADMIN_EMAIL.toLowerCase()){
-user=currentUser;
-document.getElementById("adminPanel").classList.remove("hidden");
-renderBooks();
-}
-}
-}
-restore();
-loadBooks();
-
-if("serviceWorker"in navigator){
-window.addEventListener("load",()=>{
-navigator.serviceWorker.register("pwabuilder-sw.js").catch(()=>{});
-});
-}
+async function deleteBook(id){if(!confirm("क्या आप यह Book Delete करना चाहते हैं?"))return;const {error}=await db.from("books").delete().eq("id",id);if(error){alert("Delete Error: "+error.message);return;}alert("Book Delete हो गई।");await loadBooks();}
+async function adminLogout(){await db.auth.signOut();user=null;document.getElementById("adminPanel").classList.add("hidden");document.getElementById("loginPanel").classList.remove("hidden");document.getElementById("loginMsg").textContent="Logout सफल!";renderBooks();}
+async function restore(){const {data,error}=await db.auth.getSession();if(!error&&data.session){const currentUser=data.session.user;if(currentUser.email.toLowerCase()===ADMIN_EMAIL.toLowerCase()){user=currentUser;document.getElementById("adminPanel").classList.remove("hidden");renderBooks();}}}
+restore();loadBooks();
+if("serviceWorker"in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("pwabuilder-sw.js").catch(()=>{});});}
 </script>
 </body>
 </html>
